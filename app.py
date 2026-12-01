@@ -93,6 +93,8 @@ if st.button("Predict purchase intention", type="primary"):
         "VisitorType": visitor_type,
         "Weekend": weekend
     }])
+    row["Weekend"] = row["Weekend"].astype(str)
+
     prediction = int(model.predict(row)[0])
     probability = float(model.predict_proba(row)[0][1])
     if prediction == 1:
